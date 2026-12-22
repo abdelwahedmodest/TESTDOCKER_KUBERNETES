@@ -1,0 +1,11 @@
+# Liste blanche : seuls les fichiers nécessaires au build entrent dans le contexte.
+*
+!package.json
+!package-lock.json
+!nginx.conf
+!scripts/
+!tests/
+!src/
+**/.DS_Store
+**/*.log
+**/.env*

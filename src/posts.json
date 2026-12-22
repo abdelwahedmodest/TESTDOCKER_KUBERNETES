@@ -1,0 +1,51 @@
+{
+  "posts": [
+    {
+      "slug": "github-actions-bases",
+      "title": "GitHub Actions : un pipeline lisible",
+      "date": "2026-12-01",
+      "tags": ["github-actions", "ci-cd"],
+      "summary": "Découper la CI en jobs courts, avec des permissions minimales et des actions épinglées.",
+      "content": [
+        { "type": "p", "text": "Un bon pipeline échoue vite et dit clairement pourquoi. Commencez par les contrôles rapides (lint, tests), puis construisez l'image seulement s'ils passent." },
+        { "type": "h2", "text": "Trois réflexes" },
+        { "type": "ul", "items": ["Déclarer les permissions au plus juste", "Épingler chaque action par son SHA de commit", "Annuler les exécutions devenues obsolètes avec concurrency"] },
+        { "type": "code", "text": "permissions:\n  contents: read\nconcurrency:\n  group: ci-${{ github.ref }}\n  cancel-in-progress: true" }
+      ]
+    },
+    {
+      "slug": "multi-stage-builds",
+      "title": "Multi-stage builds : une image finale légère",
+      "date": "2026-12-05",
+      "tags": ["docker", "performance"],
+      "summary": "Valider et préparer dans une étape, ne livrer que le strict nécessaire dans l'autre.",
+      "content": [
+        { "type": "p", "text": "L'étape de build contient les outils. L'étape finale ne contient que le serveur web et les fichiers à servir : moins de poids et moins de surface d'attaque." },
+        { "type": "code", "text": "FROM node:24-alpine AS build\nRUN npm run build\n\nFROM nginx:alpine\nCOPY --from=build /app/dist /usr/share/nginx/html" }
+      ]
+    },
+    {
+      "slug": "cache-ci",
+      "title": "Caching : accélérer les builds Docker",
+      "date": "2026-12-10",
+      "tags": ["docker", "github-actions", "performance"],
+      "summary": "Réutiliser les couches entre deux exécutions grâce au cache GitHub Actions de Buildx.",
+      "content": [
+        { "type": "p", "text": "Un runner hébergé démarre vide. Buildx peut exporter les couches vers le cache GitHub Actions et les relire à l'exécution suivante." },
+        { "type": "code", "text": "cache-from: type=gha\ncache-to: type=gha,mode=max" },
+        { "type": "p", "text": "Placez dans le Dockerfile ce qui change rarement avant ce qui change souvent." }
+      ]
+    },
+    {
+      "slug": "securite-images",
+      "title": "Sécurité d'image : les gestes de base",
+      "date": "2026-12-15",
+      "tags": ["docker", "securite"],
+      "summary": "Utilisateur non root, scan de vulnérabilités et attestation de provenance.",
+      "content": [
+        { "type": "p", "text": "Aucun scan ne garantit une image sûre, mais quelques habitudes réduisent fortement les risques." },
+        { "type": "ul", "items": ["Partir d'une image de base réduite et à jour", "Exécuter le serveur sans privilèges root", "Scanner l'image et traiter les alertes critiques", "Attester la provenance de l'image publiée"] }
+      ]
+    }
+  ]
+}

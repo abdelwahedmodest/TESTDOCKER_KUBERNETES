@@ -1,0 +1,17 @@
+{
+  "name": "devops-minimal-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blog statique minimaliste pour tester un pipeline CI/CD de bout en bout",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test tests/site.test.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "npm run lint && npm test && npm run build",
+    "smoke": "sh scripts/smoke-test.sh"
+  }
+}
